@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suresh ❤️ Rubini Wedding</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6f61;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #ff3b2e; }
+.hidden { display: none; }
+img { width: 100%; border-radius: 10px; margin-top: 10px; }
+#feedback { font-size: 20px; margin-top: 10px; }
+</style>
+</head>
+<body><div class="card" id="quiz">
+  <h2>💍 Suresh ❤️ Rubini Wedding Quiz 💍</h2>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div id="feedback"></div>
+</div><div class="card hidden" id="result">
+  <h2>🎉 You're Invited 🎉</h2>
+  <p>
+    Groom: R Suresh <br>
+    Bride: S Rubini <br><br>
+    📅 Date: 23-04-2026 <br>
+    📍 Venue: Murugan Kovil, perukkaranai 
+  </p>  <h3>📸 Memories</h3>
+  <img id="slider" src="https://via.placeholder.com/400x250?text=Photo+1">
+</div><!-- Tamil Wedding BGM --><audio id="bgm" autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/mpeg">
+</audio><script>
+const quizData = [
+  { q: "Enna va irukkum?", options: ["Marriage","House Warming","Earring"], answer: "Marriage" },
+  { q: "Yarukku?", options: ["My Brother","For Me","My Sister"], answer: "My Sister" },
+  { q: "Enga marriage?", options: ["Murugan Kovil Perukkaranai","Murugan Kovil Vadapalani","Murugan Kovil Acharapakkam"], answer: "Murugan Kovil Perukkaranai" },
+  { q: "Eppo da?", options: ["25/04/2026","24/04/2026","23/04/2026"], answer: "23/04/2026" },
+  { q: "Reception venue venuma?", options: ["Ramaiah Mahal thottikuppam","Anitha Mahal sothupakkam","Karpagammal Mahal acharapakkam"], answer: "Anitha Mahal Sothupakkam" },  
+];
+
+let current = 0;
+
+function loadQuestion() {
+  const q = quizData[current];
+  document.getElementById("question").innerText = q.q;
+  const optionsDiv = document.getElementById("options");
+  document.getElementById("feedback").innerHTML = "";
+  optionsDiv.innerHTML = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(opt);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  const feedback = document.getElementById("feedback");
+
+  if (selected === quizData[current].answer) {
+    feedback.innerHTML = "😘 Correct! Next polaam 👉";
+    setTimeout(() => {
+      current++;
+      if (current < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+      }
+    }, 1000);
+  } else {
+    feedback.innerHTML = "😢 Oh no! Try again";
+  }
+}
+
+loadQuestion();
+
+// Simple Photo Slider
+const photos = [
+  "https://via.placeholder.com/400x250?text=Photo+1",
+  "https://via.placeholder.com/400x250?text=Photo+2",
+  "https://via.placeholder.com/400x250?text=Photo+3"
+];
+let i = 0;
+setInterval(() => {
+  const slider = document.getElementById("slider");
+  if (slider) {
+    i = (i + 1) % photos.length;
+    slider.src = photos[i];
+  }
+}, 2000);
+</script></body>
+</html>
